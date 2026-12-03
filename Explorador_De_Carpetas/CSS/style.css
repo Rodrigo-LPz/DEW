@@ -1,0 +1,159 @@
+/* <========== Variables ==========> */
+
+/* Colores y medidas reutilizables de la aplicación. */
+:root{
+    --colorFondo: #1E1E2E;
+    --colorPanel: #2A2A3C;
+    --colorBorde: #3A3A50;
+    --colorTexto: #E8E8F2;
+    --colorTextoSuave: #A6A6C0;
+    --colorCarpeta: #F2C14E;    /* Amarillo (carpetas). */
+    --colorArchivo: #7FB5FF;    /* Azul (archivos). */
+    --colorAnadir: #4CD3A0;     /* Verde (botón +). */
+    --colorBorrar: #FF6B6B;     /* Rojo (botón X). */
+    --colorAcento: #A78BFA;
+    --radio: 8px;
+}
+
+
+/* <========== Generales ==========> */
+
+/* Reseteo general, aplicado a todos los elementos de la página ("*" selector universal). */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Cuerpo de la página: fondo oscuro y contenido centrado en horizontal. */
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    background-color: var(--colorFondo);
+    color: var(--colorTexto);
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1{ text-align: center; }
+
+/* Subtítulo con el nombre del usuario. */
+h2{
+    margin-bottom: 16px;
+    font-weight: 400;
+    text-align: center;
+    color: var(--colorTextoSuave);
+}
+
+
+/* <========== Cabecera y formulario ==========> */
+
+/* Cabecera: título, subtítulo, formulario y mensajes, centrados y con una anchura máxima. */
+header{
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Formulario con los dos cuadros (crear y filtrar). */
+#formulario{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Cuadros de texto del formulario. */
+#formulario input{
+    flex: 1;
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid var(--colorBorde);
+    border-radius: var(--radio);
+    background-color: var(--colorPanel);
+    color: var(--colorTexto);
+}
+
+#formulario input::placeholder{ color: var(--colorTextoSuave); }
+
+/* Zona de mensajes al usuario. */
+#mensaje{
+    min-height: 1.2em;
+    text-align: center;
+    font-weight: 600;
+    color: var(--colorAcento);
+}
+
+
+/* <========== Árbol de carpetas ==========> */
+
+/* Contenedor principal del árbol. */
+main{
+    width: 100%;
+    max-width: 700px;
+    margin-top: 20px;
+}
+
+/* Listas sin viñetas. */
+#arbol, #arbol ul{ list-style: none; }
+
+/* Cada sublista se indenta y lleva una guía vertical a la izquierda. */
+#arbol ul{
+    padding-left: 22px;
+    margin-left: 10px;
+    border-left: 1px solid var(--colorBorde);
+}
+
+/* Cada fila del árbol: elementos en línea; la sublista salta a su propia línea. */
+#arbol li{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0;
+}
+
+/* La sublista de hijos ocupa toda la fila (baja a la línea siguiente). */
+#arbol li > ul{ flex-basis: 100%; }
+
+/* Nombre del elemento. */
+#arbol span{ font-size: 1rem; }
+
+/* Iconos de tipo: carpeta en amarillo, archivo en azul. */
+.fa-folder{ color: var(--colorCarpeta); }
+.fa-file{ color: var(--colorArchivo); }
+
+
+/* <========== Botones e iconos ==========> */
+
+/* Botones de añadir y borrar: pequeños, sin fondo, solo el icono con color. */
+#arbol button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+#arbol button:hover{ background-color: var(--colorPanel); }
+
+.anadir{ color: var(--colorAnadir); }
+.borrar{ color: var(--colorBorrar); }
+
+/* Casilla de mostrar/ocultar. */
+#arbol input[type="checkbox"]{
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--colorAcento);
+}
