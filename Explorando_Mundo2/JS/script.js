@@ -159,6 +159,7 @@ do{
         // Vacía las páginas guardadas para que no se mezclen con las de una ejecución anterior.
         paginasCalles.length = 0;
 
+        
         // <========== Bloque de código para la solicitud sobre la cantidad de calles que hay en el camino ==========>
 
         // Solicita al usuario la cantidad de calles (recolector de respuesta por pantalla).
