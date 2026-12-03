@@ -322,10 +322,7 @@ do{
         // Solicita al usuario la hora del reloj (recolector de respuesta por pantalla).
         var horaReloj = prompt("¿Qué hora es? (Introduzca una hora entre 0 y 23)");
 
-        // Normaliza la respuesta eliminando los espacios (facilitar las comparaciones).
-        horaReloj = horaReloj.trim();
-
-        // Condicional para comprobar si el usuario ha cancelado la solicitud.
+        // Condicional para comprobar si el usuario ha cancelado la solicitud (se comprueba antes de normalizar, ya que "null" no tiene el método "trim()").
         if (horaReloj == null){
             // Muestreo de un mensaje informativo indicando que el usuario ha cancelado la ejecución.
             alert("La ejecución ha sido cancelada.");
@@ -333,73 +330,70 @@ do{
             // Registra en la consola la hora introducida.
             console.log (horaReloj);
             
-            // Registra en la consola los minutos introducidos.
-            console.log (minutosReloj);
-            
             // Detiene la repetición del programa.
             decisionRepetirEjecucion = false;
-        }
 
         // Condicional para comprobar/verificar que la respuesta introducida sea un número entero positivo (inferior o igual a 23) o cero.
-        if (isNaN(horaReloj) || Number(horaReloj) < 0 || Number(horaReloj) > 23 || !Number.isInteger(Number(horaReloj))){
+        } else if (isNaN(horaReloj.trim()) || Number(horaReloj.trim()) < 0 || Number(horaReloj.trim()) > 23 || !Number.isInteger(Number(horaReloj.trim()))){
             // Muestreo de un mensaje de error indicando que la respuesta introducida contiene caracteres no permitidos.
             alert("ERROR: La respuesta únicamente puede contener un número entero positivo (inferior o igual a 23) o cero.");
             
-            // Registra en la consola la cantidad de escaparates introducidas.
-            console.log (horaReloj);
-
-            // Solicita al usuario si desea volver a intentarlo.
-            decisionRepetirEjecucion = solicitarReintento();
-        }
-
-        // Solicita al usuario los minutos del reloj (recolector de respuesta por pantalla).
-        var minutosReloj = prompt("¿Cuántos minutos son? (Introduzca un número entre 0 y 59)");
-
-        // Normaliza la respuesta eliminando los espacios (facilitar las comparaciones).
-        minutosReloj = minutosReloj.trim();
-
-        // Condicional para comprobar si el usuario ha cancelado la solicitud.
-        if (minutosReloj == null){
-            // Muestreo de un mensaje informativo indicando que el usuario ha cancelado la ejecución.
-            alert("La ejecución ha sido cancelada.");
-
             // Registra en la consola la hora introducida.
             console.log (horaReloj);
-            
-            // Registra en la consola los minutos introducidos.
-            console.log (minutosReloj);
-            
-            // Detiene la repetición del programa.
-            decisionRepetirEjecucion = false;
-        }
-
-        // Condicional para comprobar/verificar que la respuesta introducida sea un número entero positivo (inferior o igual a 59) o cero.
-        if (isNaN(minutosReloj) || Number(minutosReloj) < 0 || Number(minutosReloj) > 59 || !Number.isInteger(Number(minutosReloj))){
-            // Muestreo de un mensaje de error indicando que la respuesta introducida contiene caracteres no permitidos.
-            alert("ERROR: La respuesta únicamente puede contener un número entero positivo (inferior o igual a 59) o cero.");
-            
-            // Registra en la consola la cantidad de escaparates introducidas.
-            console.log (minutosReloj);
 
             // Solicita al usuario si desea volver a intentarlo.
             decisionRepetirEjecucion = solicitarReintento();
 
-        // Condicional para respuestas esperadas.
+        // Condicional para respuestas esperadas (la hora es válida, se solicitan los minutos).
         } else{
-            horaReloj = Number(horaReloj);
-            minutosReloj = Number(minutosReloj);
+            // Normaliza la respuesta eliminando los espacios (facilitar las comparaciones).
+            horaReloj = horaReloj.trim();
 
-            document.write ("<div class = \"reloj\">");
-            document.write ("<div class = \"horas\">");
-            document.write (horaReloj);
-            document.write ("</div>");
-            document.write ("<div>");
-            document.write (":");
-            document.write ("</div>");
-            document.write ("<div class = \"minutos\">");
-            document.write (minutosReloj);
-            document.write ("</div>");
-            document.write ("</div>");
+            // Solicita al usuario los minutos del reloj (recolector de respuesta por pantalla).
+            var minutosReloj = prompt("¿Cuántos minutos son? (Introduzca un número entre 0 y 59)");
+
+            // Condicional para comprobar si el usuario ha cancelado la solicitud (se comprueba antes de normalizar, ya que "null" no tiene el método "trim()").
+            if (minutosReloj == null){
+                // Muestreo de un mensaje informativo indicando que el usuario ha cancelado la ejecución.
+                alert("La ejecución ha sido cancelada.");
+
+                // Registra en la consola la hora introducida.
+                console.log (horaReloj);
+                
+                // Registra en la consola los minutos introducidos.
+                console.log (minutosReloj);
+                
+                // Detiene la repetición del programa.
+                decisionRepetirEjecucion = false;
+
+            // Condicional para comprobar/verificar que la respuesta introducida sea un número entero positivo (inferior o igual a 59) o cero.
+            } else if (isNaN(minutosReloj.trim()) || Number(minutosReloj.trim()) < 0 || Number(minutosReloj.trim()) > 59 || !Number.isInteger(Number(minutosReloj.trim()))){
+                // Muestreo de un mensaje de error indicando que la respuesta introducida contiene caracteres no permitidos.
+                alert("ERROR: La respuesta únicamente puede contener un número entero positivo (inferior o igual a 59) o cero.");
+                
+                // Registra en la consola los minutos introducidos.
+                console.log (minutosReloj);
+
+                // Solicita al usuario si desea volver a intentarlo.
+                decisionRepetirEjecucion = solicitarReintento();
+
+            // Condicional para respuestas esperadas.
+            } else{
+                horaReloj = Number(horaReloj);
+                minutosReloj = Number(minutosReloj.trim());
+
+                document.write ("<div class = \"reloj\">");
+                document.write ("<div class = \"horas\">");
+                document.write (horaReloj);
+                document.write ("</div>");
+                document.write ("<div>");
+                document.write (":");
+                document.write ("</div>");
+                document.write ("<div class = \"minutos\">");
+                document.write (minutosReloj);
+                document.write ("</div>");
+                document.write ("</div>");
+            }
         }
         
 
